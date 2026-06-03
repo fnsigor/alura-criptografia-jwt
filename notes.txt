@@ -1,0 +1,44 @@
+hashes foram feitas pra nao serem descriptogradas
+
+------------------------
+
+
+encriptação simetrica e assimetrica sao uteis pra critopgrafar mensagens 
+
+encriptação simetrica: as partes envolvidas precisam de uma chave compartilhada pra poder descirptografar o dado
+
+encriptação assimetrica: uso de duas chaves
+uma publica pra encriptar
+uma privada pra desencriptar
+
+----------------
+
+assinatura:
+a encriptação simetrica ou assimetrica abre brecha pra um terceiro capturar e alterar o dado, enviando o dado "corrompido" ao remetente.
+a assinatura garante quem é o remetente do dado, impede que o dado seja alterado.
+usa os coinceitos de chave publica e chave privada pra assinatura de documentos. 
+
+
+---------------
+
+sessão: quantidade de tempo que o user ta autenticado e conectado ao sistema
+token: hash usada pro servidor validar a conexao do usuario
+vantagem do token: nao precisa armazenar, apenas validar
+desvantagem do token: pode ser interceptado
+
+
+--------------------
+
+tokens jwt nao sao criptografados. apenas codificaods pra base64 por ser um formato mais compacto.
+a assinatura aqyu serve apenas pra verificar a autenticidade e integridade do token. 
+a chave secreta serve pra que outras pessoas nao possam assinar o token, não pra bloquear a leitura do conteudo
+
+o armazenamento de tokens:
+cookies, localStorage e sessionStorage são vulneraveis a ataques XSS, onde codigo malicioso se aprobveita do armazenamento local e consegue capturar os dados desses armazenamentos com javascript.
+
+ideal pra armazenar tokens é em cookies httpOnly. esse cookie é enviado apenas em solicitações http pro servidor, não sendo acessivel a partir do javascript em execução do navegador
+
+
+-----------------
+
+algoritimos criptograficos são as funções de hash usada na criptografia dos dados, tipo SHA256
